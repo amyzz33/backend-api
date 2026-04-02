@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>User B</title>
+<script src="https://cdn.socket.io/4.7.2/socket.io.min.js"></script>
+</head>
+
+<body>
+
+<h2>User B</h2>
+
+<input id="msg" placeholder="Message">
+<button onclick="send()">Send</button>
+
+<script>
+
+const socket = io("http://localhost:5000");
+
+const userId="userB";
+const receiverId="userA";
+
+socket.emit("join",userId);
+
+function send(){
+
+const text=document.getElementById("msg").value;
+
+socket.emit("sendMessage",{
+senderId:userId,
+receiverId:receiverId,
+text:text
+});
+
+}
+
+socket.on("receiveMessage",(data)=>{
+console.log("New message:",data);
+});
+
+socket.on("typing",()=>{
+console.log("User typing...");
+});
+
+</script>
+
+</body>
+</html>
